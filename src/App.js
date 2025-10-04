@@ -1,0 +1,103 @@
+import Header from "./components/Header";
+import HeroSection from "./components/Hero";
+import Productes from './components/products';
+import Testimonials from './components/testimonials';
+import WhyWe from './components/WhyWe';
+import ContactUs from './components/Contact';
+import Footer from './components/Footer';
+import { Routes, Route } from "react-router-dom";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowUp } from '@fortawesome/free-solid-svg-icons';
+import { useRef } from "react";
+import ProductDetails from "./components/ProductDetails"
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+export default function Home() {
+  const GoUp = useRef(null);
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY < 500) {
+        GoUp.current.style.display = "none";
+      } else {
+        GoUp.current.style.display = "flex";
+      }
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+    // observer
+    const location = useLocation();
+  function runObserverCode(){
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove("hidden-section");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.2 }
+  );
+
+  const All = document.querySelectorAll("body > #root > .App > *")
+
+  All.forEach((el) => observer.observe(el));
+
+  return () => observer.disconnect(); 
+}
+
+useEffect(() => {
+  const cleanup = runObserverCode();
+  return cleanup;
+}, [location]); 
+  return (
+    <div className="App">
+      <div
+        className="go-to-up"
+        ref={GoUp}
+        onClick={() => {
+          window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+        }}
+        style={{
+          backgroundColor: "#E63946",
+          width: "40px",
+          height: "40px",
+          color: "white",
+          borderRadius: "50%",
+          position: "fixed",
+          bottom: "20px",
+          right: "20px",
+          cursor: "pointer",
+          display: "none",
+          justifyContent: "center",
+          alignItems: "center",
+          boxShadow: "0 4px 10px rgba(0,0,0,0.2)",
+          transition: "0.3s",
+          zIndex: 1000
+        }}
+      >
+        <FontAwesomeIcon icon={faArrowUp} />
+      </div>
+
+      <Header />
+
+      <Routes>
+        <Route path="/" element={
+          <>
+            <HeroSection/>
+            <Productes id="drinks" title="Drinks" fileName="drinks" />
+            <Productes id="foods" title="Our Recipes" fileName="foods" mainBg={true} />  
+            <Testimonials />
+            <WhyWe />
+            <ContactUs />
+            <Footer /> 
+          </>
+        } />
+
+        <Route path="/Productes-Details/:TheName/:id" element={<ProductDetails />} />
+      </Routes>
+    </div>
+  );
+}

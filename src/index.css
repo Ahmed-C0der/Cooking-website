@@ -1,0 +1,24 @@
+body {
+  margin: 0;
+ 
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: "Poppins", sans-serif;
+  
+}
+html{
+  scroll-behavior: smooth;
+}
+code {
+  font-family: cairo, 'Courier New',
+    monospace;
+}
+
+.hidden-section{
+  transform: translateY(25px);
+  opacity: 0;
+}
+
+body > #root >.App > *{
+  transition: 0.3s;
+}

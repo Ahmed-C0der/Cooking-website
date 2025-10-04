@@ -1,0 +1,102 @@
+{
+  "foods": [
+    {
+      "id": 1,
+      "name": "Grilled Chicken",
+      "descripe": "Juicy grilled chicken with herbs",
+      "price": 250,
+      "imgSrc": "/photos/grilled-chicken.webp",
+      "discount": 5
+    },
+    {
+      "id": 2,
+      "name": "Healthy Starter Pack",
+      "descripe": "Fresh salad, smoothie bowl, and detox juice",
+      "price": 300,
+      "imgSrc": "/photos/healthy-pack.webp",
+      "discount": 10
+    },
+    {
+      "id": 3,
+      "name": "Sweet Lover's Deal",
+      "descripe": "Chocolate cake, ice cream, and cookies combo",
+      "price": 400,
+      "imgSrc": "/photos/sweet-pack.webp",
+      "discount": 12
+    },
+    {
+      "id": 4,
+      "name": "Pasta Alfredo",
+      "descripe": "Creamy pasta alfredo with parmesan cheese",
+      "price": 220,
+      "imgSrc": "/photos/pasta-alfredo.webp",
+      "discount": 6
+    },
+    {
+      "id": 5,
+      "name": "Beef Burger",
+      "descripe": "Grilled beef burger with cheese and fries",
+      "price": 280,
+      "imgSrc": "/photos/beef-burger.webp",
+      "discount": 8
+    }
+  ],
+  "drinks": [
+    {
+      "id": 101,
+      "name": "Fresh Orange Juice",
+      "descripe": "Cold-pressed orange juice full of vitamin C",
+      "price": 80,
+      "imgSrc": "/photos/orange-juice.webp",
+      "discount": 0
+    },
+    {
+      "id": 102,
+      "name": "Iced Coffee",
+      "descripe": "Refreshing iced coffee with a creamy taste",
+      "price": 90,
+      "imgSrc": "/photos/iced-coffee.webp",
+      "discount": 5
+    },
+    {
+      "id": 103,
+      "name": "Strawberry Smoothie",
+      "descripe": "Thick and creamy strawberry smoothie",
+      "price": 100,
+      "imgSrc": "/photos/strawberry-smoothie.webp",
+      "discount": 7
+    },
+    {
+      "id": 104,
+      "name": "Green Detox Juice",
+      "descripe": "Blend of kale, cucumber, apple, and lemon",
+      "price": 120,
+      "imgSrc": "/photos/green-detox.webp",
+      "discount": 8
+    },
+    {
+      "id": 105,
+      "name": "Mango Lassi",
+      "descripe": "Indian-style creamy yogurt mango drink",
+      "price": 110,
+      "imgSrc": "/photos/mango-lassi.webp",
+      "discount": 6
+    },
+    {
+      "id": 106,
+      "name": "Hot Chocolate",
+      "descripe": "Rich hot chocolate topped with marshmallows",
+      "price": 95,
+      "imgSrc": "/photos/hot-chocolate.webp",
+      "discount": 10
+    },
+    {
+      "id": 107,
+      "name": "Lemon Iced Tea",
+      "descripe": "Refreshing iced tea with a twist of lemon",
+      "price": 85,
+      "imgSrc": "/photos/lemon-iced-tea.webp",
+      "discount": 4
+    }
+  ]
+}
