@@ -382,6 +382,7 @@
   margin: 0 auto;
   background-color: var(--bg-sec);
   color: var(--text-color);
+  overflow: hidden;
 }
 
 .parent .img {

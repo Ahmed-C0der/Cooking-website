@@ -17,9 +17,17 @@ export default function Productes({
   const [products, setProducts] = useState([]);
   //   const [category, setCategory] = useState("All");
   
-  // const [width, setWidth] = useState(400);
+  const [width, setWidth] = useState(300);
 
-  let width = 400
+  useEffect(() => {
+  const handleResize = () => {
+    setWidth(window.innerWidth < 600 ? 225 : 300);
+  };
+  handleResize();
+  window.addEventListener("resize", handleResize);
+  return () => window.removeEventListener("resize", handleResize);
+}, []);
+
 
   // ✅ fetch data
   useEffect(() => {
@@ -85,7 +93,7 @@ export default function Productes({
     if (direction === "left") {
       setCurrentIndex((prev) => (prev > 0 ? prev - 1 : 0));
     } else {
-      setCurrentIndex((prev) => (prev < products.length - 2 ? prev + 1 : prev));
+      setCurrentIndex((prev) => (prev < products.length - 1 ? prev + 1 : prev));
     }
   };
 
@@ -133,6 +141,7 @@ export default function Productes({
                   justifyContent: "center",
                   alignItems: "center",
                   gap: "15px",
+                  
                 }}
               >
                 <button
@@ -163,17 +172,18 @@ export default function Productes({
                   <FontAwesomeIcon icon={faArrowRight} />
                 </button>
               </div>
-            <div className="slide-container">
+            <div className="slide-container "style={{transform:`translateX(-${currentIndex * (width + 20)}px)`,overflow:"visible", transition:"0.5s",}}>
               
 
               {products && products.length > 0 ? (
                 products.map((el) => (
-                  <div style={{width: `${width}px`,transform:`translateX(-${currentIndex * (width + 80 )}px)`,}} key={el.id} className="product-card">
+                  <div style={{width: `${width}px`,}} key={el.id} className="product-card">
                     <div className="img">
                       <img
                         // width={350}
-                        data-src={el.imgSrc}
-                        className="lazy-img"
+                        // data-src={el.imgSrc}
+                        src={el.imgSrc}
+                        className="not-lazy-img"
                         alt={el.name || "item"}
                       />
                     </div>
